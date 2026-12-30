@@ -1,0 +1,31 @@
+name: Feedback or idea
+description: Suggest an improvement to the Cloud Architecture Designer
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you. Accepted suggestions ship in the next quarterly update. Issues are public, so leave out anything confidential.
+  - type: textarea
+    id: details
+    attributes:
+      label: Your suggestion
+      description: What would make the design more useful? What is missing or wrong?
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Design context
+      description: Filled in automatically when you use the Suggest an improvement button.
+  - type: textarea
+    id: answers
+    attributes:
+      label: Answers (optional)
+      description: Your answers from the tool, if you chose to include them. Never includes your project name or description.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown at the bottom of the tool page.

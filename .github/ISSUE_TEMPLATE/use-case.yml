@@ -1,0 +1,25 @@
+name: New use case
+description: Suggest a business use case the designer should support
+title: "New use case: "
+labels: ["use-case"]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Describe the use case
+      description: What does the business need, who uses it, and what makes it different from the use cases the tool already has?
+    validations:
+      required: true
+  - type: textarea
+    id: components
+    attributes:
+      label: Components you would expect
+      description: Optional. For example a CMS, a video pipeline or a GPU cluster.
+  - type: input
+    id: context
+    attributes:
+      label: Design context
+  - type: input
+    id: version
+    attributes:
+      label: Version

@@ -1,0 +1,98 @@
+<section class="hero">
+  <div class="kicker">azCloudOps Products</div>
+  <h1>Cloud Architecture Designer</h1>
+  <p>Describe your business use case and get a cloud architecture you can take to your team: the components and the matching services on Azure, AWS or Google Cloud, the key decisions, availability and recovery targets, security controls, a Well-Architected review, cost drivers and risks.</p>
+  <div class="meta" id="meta"></div>
+  <div class="chips no-print" style="margin-top:14px"><button type="button" class="primary" id="example">Try an example</button><a class="btn" href="#feedback">Suggest an improvement</a></div>
+</section>
+<main class="cad">
+  <form class="card" id="form" autocomplete="off" onsubmit="return false">
+    <h2 class="sec">1. Describe your use case</h2>
+    <div class="field"><label class="l" for="name">Project name</label><input type="text" id="name" data-k="name" placeholder="For example: Online furniture store"></div>
+    <div class="field"><label class="l" for="desc">What does the business need? Plain words are fine.</label>
+      <textarea id="desc" data-k="description" rows="5" placeholder="For example: We sell furniture online to customers across Europe. Checkout takes card payments, traffic peaks on Black Friday, and orders must sync to our SAP system on-premises."></textarea>
+      <div class="chips" style="margin-top:8px"><button type="button" id="read">Read my description</button></div>
+      <div class="hint">Read my description fills in the answers below from your words. It runs in your browser with simple rules; nothing is sent anywhere.</div>
+      <div id="suggest" class="callout blue" hidden></div>
+    </div>
+
+    <h2 class="sec">2. What are you building?</h2>
+    <div class="cards" id="workloads"></div>
+
+    <h2 class="sec">3. Who uses it, and how much</h2>
+    <div class="field"><span class="l">Users</span><div class="cards small" id="audiences"></div></div>
+    <div class="field"><span class="l">Scale</span><div class="seg" id="scale"></div></div>
+    <div class="field"><span class="l">Traffic</span><div class="seg" id="traffic"></div></div>
+    <div class="field"><span class="l">Where are the users?</span><div class="seg" id="geography"></div></div>
+
+    <h2 class="sec">4. Reliability and data</h2>
+    <div class="field"><span class="l">Availability target</span><div class="seg" id="availability"></div><div class="hint" id="availHint"></div></div>
+    <div class="field"><span class="l">Most sensitive data</span><div class="seg" id="sensitivity"></div></div>
+    <div class="field"><span class="l">Compliance that applies</span><div class="cards small" id="compliance"></div></div>
+
+    <h2 class="sec">5. Platform and team</h2>
+    <div class="field"><span class="l">Cloud</span><div class="seg" id="platform"></div></div>
+    <div class="field"><span class="l">How should it be hosted?</span><div class="cards" id="hosting"></div></div>
+    <div class="field"><span class="l">Priority</span><div class="seg" id="priority"></div></div>
+    <div class="field"><span class="l">Also needs</span><div class="cards small" id="extras"></div></div>
+    <div class="chips no-print" style="margin-top:6px"><button type="button" id="reset">Start over</button></div>
+  </form>
+
+  <section class="out" aria-live="polite">
+    <div class="card kpis" id="kpis"></div>
+    <div class="tabs no-print" role="tablist" id="tabs"></div>
+    <div id="panel"></div>
+  </section>
+</main>
+<section class="card feedback no-print" id="feedback">
+  <h2>Suggest an improvement</h2>
+  <p>Missing a use case, a service or a decision? Spotted a wrong or renamed service? I read every suggestion and ship accepted ones in the next quarterly update.</p>
+  <div class="seg" id="fbKind"></div>
+  <div class="field" style="margin-top:12px"><label class="l" for="fbText">Your suggestion</label><textarea id="fbText" rows="4" placeholder="For example: Add a healthcare patient portal use case, or: Memorystore for Valkey is now called..."></textarea></div>
+  <label class="check"><input type="checkbox" id="fbAnswers"> Include my current answers (never my project name or description)</label>
+  <div class="chips" style="margin-top:12px"><button type="button" class="primary" id="fbSend">Continue on GitHub</button><a class="btn" href="https://github.com/azCloudOps/cloud-architecture-designer/discussions" target="_blank" rel="noopener">Ask a question in Discussions</a></div>
+  <p class="hint">This opens a pre-filled issue on GitHub in a new tab. Nothing is sent until you submit it there, and you need a free GitHub account. Issues are public, so leave out anything confidential.</p>
+</section>
+<style>
+main.cad{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+main.cad .out{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 24px);overflow:auto}
+h2.sec{font-size:16px;margin:18px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--tint)}
+h2.sec:first-child{margin-top:0}
+textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--border);border-radius:8px;resize:vertical;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.cards.small{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;height:100%;border:1px solid var(--border);border-radius:10px;padding:9px 12px;background:#fff}
+.opt span b{display:block;font-size:14px}
+.opt span small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.opt input:checked+span{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep) inset;background:var(--tint)}
+.opt input:focus-visible+span{outline:3px solid #9BBEF5;outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;border-top-color:var(--green)}
+.kpi .k{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:17px;font-weight:700;line-height:1.25}
+.kpi .s{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border-radius:999px;padding:6px 14px;font-size:14px}
+.tabs button[aria-selected="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.svgwrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+.svgwrap svg{display:block;width:100%;height:auto}
+@media (max-width:700px){.svgwrap svg{min-width:760px}}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}
+table.t th,table.t td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+table.t th{background:var(--mist);font-size:13px}
+.adr{border:1px solid var(--border);border-left:4px solid var(--deep);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.adr h4{margin:0 0 6px;font-size:15px}.adr p{margin:0 0 6px;font-size:14px}.adr ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.pillar{border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.pillar h4{margin:0 0 6px;font-size:15px}.pillar ul{margin:0;padding-left:18px;font-size:13px}
+.flows li{margin-bottom:6px}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.phase{background:var(--mist);border-radius:10px;padding:10px 12px;font-size:13px}.phase b{display:block;font-size:14px;margin-bottom:4px}
+.feedback{max-width:1192px;margin:8px auto 0;border-top-color:var(--yellow)}
+.feedback h2{margin:0 0 6px;font-size:20px}.feedback p{margin:0 0 12px;color:var(--muted)}
+label.check{display:flex;gap:8px;align-items:center;font-size:14px}
+#suggest ul{margin:6px 0 10px}
+@media (max-width:1020px){main.cad{grid-template-columns:minmax(0,1fr)}main.cad .out{position:static;max-height:none;overflow:visible}.feedback{margin:8px 16px 0}}
+@media print{main.cad{display:block}main.cad form{display:none}main.cad .out{position:static;max-height:none;overflow:visible}}
+</style>

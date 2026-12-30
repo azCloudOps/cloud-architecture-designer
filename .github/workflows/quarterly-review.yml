@@ -1,0 +1,51 @@
+# Opens the quarterly review issue on the first day of March, June, September
+# and December, about five weeks before each quarterly release (first Tuesday
+# of April, July, October and January). It lists the open feedback so every
+# suggestion is triaged before the release.
+name: Quarterly review
+on:
+  schedule:
+    - cron: "17 14 1 3,6,9,12 *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  open-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Open the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          next="$(node -e 'import("./src/designer.js").then(m => console.log(m.nextRelease(new Date())))')"
+          data="$(node -p "require('./data/catalog.json').dataVersion")"
+          feedback="$(gh issue list --state open --label feedback --limit 100 --json number,title --jq '.[] | "- [ ] #\(.number) \(.title)"' || true)"
+          corrections="$(gh issue list --state open --label correction --limit 100 --json number,title --jq '.[] | "- [ ] #\(.number) \(.title)"' || true)"
+          usecases="$(gh issue list --state open --label use-case --limit 100 --json number,title --jq '.[] | "- [ ] #\(.number) \(.title)"' || true)"
+          cat > body.md <<BODY
+          Quarterly release due **${next}** (first Tuesday of the quarter). Current data: ${data}.
+
+          ## 1. Service names and retirements
+          - [ ] Check every capability marked verify in data/catalog.json against provider documentation
+          - [ ] Check the AWS product lifecycle page and Azure and Google Cloud retirement notices; update the retirements list
+          - [ ] Confirm Well-Architected Framework links and pillars
+
+          ## 2. Corrections
+          ${corrections:-None open.}
+
+          ## 3. Feedback and ideas
+          ${feedback:-None open.}
+
+          ## 4. New use cases
+          ${usecases:-None open.}
+
+          ## 5. Release
+          - [ ] Bump dataVersion and lastReviewed in data/catalog.json
+          - [ ] Bump the version in package.json and TOOL_VERSION in src/designer.js (patch for data and fixes, minor for new features)
+          - [ ] Update CHANGELOG.md and ROADMAP.md
+          - [ ] npm run check, merge, then tag vX.Y.Z to publish the release
+          BODY
+          sed -i 's/^          //' body.md
+          gh issue create --title "Quarterly review for the ${next} release" --label quarterly-review --body-file body.md || gh issue create --title "Quarterly review for the ${next} release" --body-file body.md

@@ -1,0 +1,27 @@
+name: Correct a service
+description: A service is renamed, retired, in the wrong place or missing
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong, and what should it say?
+      placeholder: "Example: On Google Cloud, Memorystore for Valkey is now called ..."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source
+      description: A link to the provider's own documentation, release notes or retirement notice. Corrections with a primary source ship fastest.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Design context
+  - type: input
+    id: version
+    attributes:
+      label: Version

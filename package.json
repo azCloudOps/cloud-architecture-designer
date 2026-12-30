@@ -1,0 +1,19 @@
+{
+  "name": "@azcloudops/cloud-architecture-designer",
+  "version": "1.0.0",
+  "description": "Turn a business use case into a cloud architecture on Azure, AWS, Google Cloud or portable open source. Free, private, runs in your browser.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Manoj Annavajjala",
+  "homepage": "https://azcloudops.github.io/cloud-architecture-designer/",
+  "repository": { "type": "git", "url": "https://github.com/azCloudOps/cloud-architecture-designer.git" },
+  "bugs": "https://github.com/azCloudOps/cloud-architecture-designer/issues",
+  "bin": { "cloud-architecture-designer": "bin/cad.js" },
+  "files": ["bin", "src", "data", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.mjs",
+    "check": "npm test && npm run build"
+  }
+}
